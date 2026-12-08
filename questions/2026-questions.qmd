@@ -1,0 +1,75 @@
+---
+title: "charades() cards"
+format:
+  html:
+    minimal: true
+    embed-resources: true
+    css: 2026-questions.css
+execute:
+  echo: false
+---
+
+```{r}
+# One character vector per round, printed as the R console would.
+# Order matters: the actor works through the words in order, so each
+# round runs from easy to hard. Nothing here repeats a 2025 card.
+rounds <- list(
+  datasets = c(
+    "iris", "penguins", "cars", "diamonds", "starwars", "trees",
+    "mtcars", "faithful", "Titanic", "volcano", "quakes", "ChickWeight",
+    "airquality", "ToothGrowth", "AirPassengers", "gapminder", "flights", "sleep"
+  ),
+  tidyverse = c(
+    "arrange", "count", "rename", "summarise", "distinct", "bind_rows",
+    "pivot_wider", "separate", "drop_na", "case_when", "slice_max", "map",
+    "across", "coalesce", "fct_reorder", "str_detect", "lag", "ymd"
+  ),
+  packages = c(
+    "purrr", "forcats", "broom", "glue", "shiny", "magick",
+    "knitr", "janitor", "patchwork", "plumber", "cowplot", "here",
+    "lubridate", "rvest", "targets", "fable", "feasts", "beepr"
+  ),
+  ggplot2 = c(
+    "ggplot", "geom_point", "geom_histogram", "labs", "ggsave", "geom_bar",
+    "geom_violin", "geom_jitter", "coord_flip", "facet_wrap", "geom_text", "theme_minimal",
+    "geom_density", "geom_hline", "geom_tile", "position_dodge", "annotate", "scale_x_reverse"
+  )
+)
+
+# print each round in three columns, read left to right then down
+console <- function(x, ncol = 3) {
+  width <- nchar(sprintf("[%d]", length(x))) + ncol * (max(nchar(x)) + 3)
+  old <- options(width = width)
+  on.exit(options(old))
+  capture.output(print(x))
+}
+
+esc <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+
+# grey out the [i] index at the start of each printed line
+output_line <- function(line) {
+  sub("^(\\s*\\[\\d+\\])", "<span class=\"idx\">\\1</span>", esc(line))
+}
+```
+
+```{r}
+#| results: asis
+for (i in seq_along(rounds)) {
+  theme <- names(rounds)[i]
+  cat(sprintf(
+    '<section class="console">
+<header><span class="tab">Console</span><span class="path">R %s &middot; ~/numbat-hackathon/round-%d/</span></header>
+<pre><span class="input"><span class="prompt">&gt;</span> words &lt;- icebreakR::words(&quot;%s&quot;)</span>
+<span class="input"><span class="prompt">&gt;</span> words</span>
+%s
+<span class="input"><span class="prompt">&gt;</span> <span class="cursor"></span></span></pre>
+</section>\n',
+    getRversion(), i, theme,
+    paste(vapply(console(rounds[[i]]), output_line, ""), collapse = "\n")
+  ))
+}
+```

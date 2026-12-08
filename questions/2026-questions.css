@@ -1,0 +1,29 @@
+/* charades() cards: one A4 page of four console panes, cut along the dashed lines.
+   Print 6 copies, one per group, and hand the actor one pane per round.
+   Greys only, so it prints the same on a black and white printer: the words are
+   black, the console input a dark grey, and the frame and [i] indices lighter. */
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url(../_extensions/numbat/fonts/JetBrainsMono-Regular.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url(../_extensions/numbat/fonts/JetBrainsMono-Bold.woff2) format("woff2"); }
+@font-face { font-family: "Source Sans"; font-weight: 600; src: url(../_extensions/numbat/fonts/SourceSans3-600-normal.woff2) format("woff2"); }
+
+:root { --ink: #000; --input: #444; --muted: #666; --rule: #999; --tint: #ececec; }
+
+@page { size: A4; margin: 0; }
+html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { width: 210mm; height: 297mm; box-sizing: border-box; padding: 5mm 10mm; display: grid; grid-template-rows: repeat(4, 1fr); }
+#title-block-header, header#title-block-header { display: none; }
+
+/* each pane sits in a quarter of the page; the dashed line between quarters is the cut */
+.console { display: flex; flex-direction: column; justify-content: center; padding: 0; border-bottom: .3mm dashed var(--rule); }
+.console:last-of-type { border-bottom: none; }
+.console > * { margin-left: 0; margin-right: 0; }
+
+/* RStudio-style pane: a tab bar over a white console */
+.console header { display: flex; align-items: baseline; gap: 4mm; padding: 1.6mm 4mm; border: .35mm solid var(--rule); border-bottom: none; border-radius: 2mm 2mm 0 0; background: var(--tint); font-family: "Source Sans", system-ui, sans-serif; font-size: 10pt; color: var(--muted); }
+.console .tab { font-weight: 600; color: var(--ink); }
+.console .path { font-family: "JetBrains Mono", monospace; font-size: 8.5pt; }
+.console pre { margin: 0; padding: 2.5mm 4mm 3mm; border: .35mm solid var(--rule); border-radius: 0 0 2mm 2mm; font-family: "JetBrains Mono", monospace; font-size: 12pt; line-height: 1.35; color: var(--ink); white-space: pre; font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+.console .input { color: var(--input); }
+.console .prompt { color: var(--ink); font-weight: 700; }
+.console .idx { color: var(--muted); }
+.console .cursor { display: inline-block; width: .55em; height: 1.05em; vertical-align: -.18em; background: var(--ink); }
